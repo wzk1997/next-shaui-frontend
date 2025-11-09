@@ -1,0 +1,22 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+# service请求
+
+## service请求 应该存放在 /service/方法名称/index.ts
+
+# 请求示例
+```
+    import { useRequest } from "@/lib/useRequest";
+
+    export function useUserInfo(id?: string) {
+    return useRequest(id ? `/api/users/${id}` : null);
+    }
+
+    export function useUserList() {
+    return useRequest("/api/users");
+    }
+
+```

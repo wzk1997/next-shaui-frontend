@@ -1,0 +1,64 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+# 组件开发指南
+
+## 组件结构
+1. 每个组件应该包含：
+   - 组件文件 (.tsx)
+   - 复杂逻辑封装成 hooks (useXXX.tsx)
+2. 通用无业务组件将其写在 /components 目录
+3. 通用无业务 hooks 将其写在 /hooks 目录
+
+## 组件开发规范
+1. 使用 TypeScript 类型定义
+2. 使用函数式组件和 Hooks
+3. 实现 Props 接口
+4. 添加必要的注释和文档
+5. 编写单元测试
+
+## 组件示例
+```typescript
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export const Button: React.FC<ButtonProps> = ({
+  label,
+  onClick,
+  className,
+  style
+}) => {
+  return (
+    <button
+      className={className}
+      onClick={onClick}
+      style={style}
+    >
+      {label}
+    </button>
+  );
+};
+```
+
+## 页面与组件职责分层（以 search 为例）
+
+- 页面入口（如 pages/search/index.tsx）只负责结构组装和 props 传递，不包含业务逻辑、数据请求、UI 状态管理。
+- 业务逻辑、数据请求、UI 状态全部封装在自定义 hooks（如 useSearchView、useSearchResultData、useSearchTags）中，页面通过 hooks 获取数据和方法。
+- 页面内 UI 区块。均为独立组件，单一职责，props 不超过 8 个，文件不超过 200 行。
+- 复杂交互、状态切换、数据处理等全部通过 hooks 实现，组件只做渲染和事件分发。
+
+## 最佳实践
+- 保持组件单一职责
+- 使用 TypeScript 类型
+- 实现错误边界
+- 添加适当的加载状态
+- 确保可访问性
+- 每个 UI 区块必须独立为组件，组件只负责单一功能。
+- 量化标准：单个组件文件不超过 200 行，props 不超过 8 个
+- 每个 UI 区块必须独立为组件，组件只负责单一功能。

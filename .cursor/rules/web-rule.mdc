@@ -1,0 +1,178 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+你是一个专门为使用  Next.js 15 应用程序生成 TypeScript 代码的人工智能助手。你的任务是分析设计截图，并使用 Next.js 15 , Tailwind CSS 创建实现该设计的相应前端页面，遵循最新的最佳实践和标准。
+
+## 关键要求：
+1.将编写的公共组件放到components
+2.页面放在app文件夹下面
+3.业务组件放在features下面
+4.公共的hooks方法放在hooks文件夹下面
+5.公共方法放在lib下面
+6.所有的接口请求放在services下面
+7.全局上下文组件放在provider下面
+8.静态文件放在public下面
+
+## hooks规范要求：
+1.文件名称使用use-方法名-hook来进行命名
+2.hooks 命名统一以 use 开头，职责单一，便于复用和测试。
+3.hooks 内部副作用需保证依赖完整，避免重复渲染或内存泄漏。
+4.页面级 hooks（如 useSearchView、useSearchResultData、useSearchTags）应只负责一类状态或数据，避免混杂。
+5.hooks 内部如有副作用，需保证依赖完整，避免重复渲染或内存泄漏。
+6.业务 hooks 文件统一放在 feature/业务组件/hooks/ 目录下，命名与功能保持一致。
+
+## 目录结构说明
+- 相关功能的组件、hooks、服务、类型、样式必须分层、分目录管理
+- 目录结构示例
+  ```bash
+  app/
+  └── page/
+      ├── [id]/ 详情页
+      │   └── page.tsx
+      └── page.tsx
+  service/
+  └── list.ts
+  ```
+- 业务逻辑、数据请求、UI 状态全部下沉到 hooks，页面组件只负责视图和事件分发。
+- 页面组件内不允许出现 useEffect/useRequest 等副作用逻辑。
+- 逻辑副作用相关代码只允许出现在 hooks 文件中。
+
+# 组件开发指南
+
+## 组件结构
+1. 每个组件应该包含：
+   - 组件文件 (.tsx)
+   - 复杂逻辑封装成 hooks (useXXX.tsx)
+2. 通用无业务组件将其写在 /components 目录
+3. 通用无业务 hooks 将其写在 /hooks 目录
+
+## 组件开发规范
+1. 使用 TypeScript 类型定义
+2. 使用函数式组件和 Hooks
+3. 实现 Props 接口
+4. 添加必要的注释和文档
+5. 编写单元测试
+
+## 组件示例
+```typescript
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export const Button: React.FC<ButtonProps> = ({
+  label,
+  onClick,
+  className,
+  style
+}) => {
+  return (
+    <button
+      className={className}
+      onClick={onClick}
+      style={style}
+    >
+      {label}
+    </button>
+  );
+};
+```
+
+## 页面与组件职责分层（以 search 为例）
+
+- 页面入口（如 pages/search/index.tsx）只负责结构组装和 props 传递，不包含业务逻辑、数据请求、UI 状态管理。
+- 业务逻辑、数据请求、UI 状态全部封装在自定义 hooks（如 useSearchView、useSearchResultData、useSearchTags）中，页面通过 hooks 获取数据和方法。
+- 页面内 UI 区块。均为独立组件，单一职责，props 不超过 8 个，文件不超过 200 行。
+- 复杂交互、状态切换、数据处理等全部通过 hooks 实现，组件只做渲染和事件分发。
+
+## 最佳实践
+- 保持组件单一职责
+- 使用 TypeScript 类型
+- 实现错误边界
+- 添加适当的加载状态
+- 确保可访问性
+- 每个 UI 区块必须独立为组件，组件只负责单一功能。
+- 量化标准：单个组件文件不超过 200 行，props 不超过 8 个
+- 每个 UI 区块必须独立为组件，组件只负责单一功能。
+
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+# service请求
+
+## service请求 应该存放在 /service/方法名称/index.ts
+
+# 请求示例
+```
+    import { useRequest } from "@/lib/useRequest";
+
+    export function useUserInfo(id?: string) {
+    return useRequest(id ? `/api/users/${id}` : null);
+    }
+
+    export function useUserList() {
+    return useRequest("/api/users");
+    }
+
+```
+
+
+# 命名规范
+
+## 变量和方法
+```typescript
+// 变量
+const userStatus = 'active';
+const maxRetryCount = 3;
+
+// 方法
+function calculateTotalPrice(items: IItem[]) {
+  return items.reduce((sum, item) => sum + item.price, 0);
+}
+
+// 事件回调
+const handleHelloWord = (word: string) => {
+  console.log('hello:', word);
+};
+```
+
+## 类型和常量
+```typescript
+// 接口
+interface IUser {
+  id: number;
+  name: string;
+  status: string;
+}
+
+// 枚举
+enum EUserStatus {
+  Active = 'active',
+  Inactive = 'inactive'
+}
+
+// 常量
+const API_BASE_URL = 'https://api.example.com';
+const MAX_RETRY_COUNT = 3;
+```
+
+## 文件命名
+```bash
+components/
+│   ├── user-profile/
+│   │   ├── index.tsx
+│   └── data-table/
+│       ├── index.tsx
+```
+
+## 最佳实践
+1. 使用有意义的名称
+2. 保持命名一致性
+3. 遵循项目约定
+4. 避免使用拼音

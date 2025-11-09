@@ -1,0 +1,162 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+# 样式开发规范
+
+## 核心原则
+**优先使用全局UI组件库和全局样式系统，避免自定义样式和内联样式。**
+
+## 1. 组件库优先级
+1. **优先使用 shadcn/ui 组件库**
+   - 所有 UI 组件优先从 `@/components/ui` 导入
+   - 使用项目已配置的 shadcn/ui 组件（Button、Card、Input、Dialog 等）
+   - 示例：
+     ```typescript
+     // ✅ 正确：使用全局UI组件
+     import { Button } from "@/components/ui/button";
+     import { Card } from "@/components/ui/card";
+     
+     // ❌ 错误：自定义实现已有组件
+     <button className="px-4 py-2 bg-blue-500">Click</button>
+     ```
+
+2. **图标使用 lucide-react**
+   - 所有图标从 `lucide-react` 导入
+   - 示例：
+     ```typescript
+     import { Search, User, Settings } from "lucide-react";
+     ```
+
+## 2. 样式类名优先级
+
+### 优先使用全局 CSS 变量和 Tailwind 工具类
+
+1. **颜色系统**
+   - 使用全局定义的颜色变量，支持暗色模式自动切换
+   - ✅ 正确示例：
+     ```typescript
+     className="bg-primary text-primary-foreground"
+     className="bg-card text-card-foreground"
+     className="bg-muted text-muted-foreground"
+     className="bg-secondary text-secondary-foreground"
+     className="bg-accent text-accent-foreground"
+     className="bg-destructive text-destructive-foreground"
+     className="border-border"
+     ```
+   - ❌ 错误示例：
+     ```typescript
+     className="bg-blue-500"  // 应使用 bg-primary
+     style={{ backgroundColor: '#2563eb' }}  // 禁止内联样式
+     ```
+
+2. **圆角系统**
+   - 使用全局定义的圆角变量
+   - ✅ 正确示例：
+     ```typescript
+     className="rounded-lg"  // 使用全局 radius-lg
+     className="rounded-md"  // 使用全局 radius-md
+     className="rounded-sm"  // 使用全局 radius-sm
+     className="rounded-xl"  // 使用全局 radius-xl
+     ```
+
+3. **阴影系统**
+   - 使用全局定义的阴影工具类
+   - ✅ 正确示例：
+     ```typescript
+     className="shadow-sm"
+     className="shadow-md"
+     className="shadow-lg"
+     className="shadow-xl"
+     className="shadow-2xl"
+     ```
+
+4. **间距和布局**
+   - 使用 Tailwind 标准间距系统
+   - ✅ 正确示例：
+     ```typescript
+     className="p-4 m-2 gap-4"
+     className="flex items-center justify-between"
+     className="grid grid-cols-2 gap-4"
+     ```
+
+## 3. 响应式设计
+- 使用项目定义的断点系统
+- ✅ 正确示例：
+  ```typescript
+  className="mobile:p-2 tablet:p-4 pc:p-6"
+  className="mobile:text-sm pc:text-base"
+  ```
+
+## 4. 禁止事项
+
+1. **禁止使用内联样式（style 属性）**
+   - ❌ 错误：
+     ```typescript
+     <div style={{ color: '#2563eb', padding: '16px' }}>
+     ```
+   - ✅ 正确：
+     ```typescript
+     <div className="text-primary p-4">
+     ```
+
+2. **禁止硬编码颜色值**
+   - ❌ 错误：
+     ```typescript
+     className="bg-[#2563eb]"
+     className="text-[#0c1220]"
+     ```
+   - ✅ 正确：
+     ```typescript
+     className="bg-primary"
+     className="text-foreground"
+     ```
+
+3. **禁止重复实现已有组件**
+   - 在实现新组件前，先检查 `@/components/ui` 是否有可用组件
+   - 优先使用和组合现有组件，而不是重新实现
+
+## 5. 样式组合最佳实践
+
+1. **使用 cn() 工具函数合并类名**
+   ```typescript
+   import { cn } from "@/lib/utils";
+   
+   <div className={cn(
+     "base-classes",
+     condition && "conditional-classes",
+     className  // 支持外部传入的 className
+   )}>
+   ```
+
+2. **保持类名可读性**
+   - 按功能分组：布局 → 间距 → 颜色 → 其他
+   - 示例：
+     ```typescript
+     className="flex items-center gap-4 p-4 bg-card rounded-lg shadow-md"
+     ```
+
+## 6. 暗色模式支持
+- 所有颜色使用 CSS 变量，自动支持暗色模式
+- 使用 `dark:` 前缀进行暗色模式特定样式调整（仅在必要时）
+- 示例：
+  ```typescript
+  className="bg-card dark:bg-card text-foreground"
+  ```
+
+## 7. 动画和过渡
+- 使用全局定义的动画类
+- ✅ 正确示例：
+  ```typescript
+  className="animate-spin-slow"
+  className="transition-all duration-200"
+  ```
+
+## 总结
+- ✅ 优先使用 `@/components/ui` 中的组件
+- ✅ 优先使用全局 CSS 变量和 Tailwind 工具类
+- ✅ 使用 `cn()` 函数合并类名
+- ❌ 禁止内联样式
+- ❌ 禁止硬编码颜色值
+- ❌ 禁止重复实现已有组件

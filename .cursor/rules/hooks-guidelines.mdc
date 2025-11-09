@@ -1,0 +1,14 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+# Hooks 开发规范
+
+## hooks规范要求：
+1.文件名称使用use-方法名-hook来进行命名
+2.hooks 命名统一以 use 开头，职责单一，便于复用和测试。
+3.hooks 内部副作用需保证依赖完整，避免重复渲染或内存泄漏。
+4.页面级 hooks（如 useSearchView、useSearchResultData、useSearchTags）应只负责一类状态或数据，避免混杂。
+5.hooks 内部如有副作用，需保证依赖完整，避免重复渲染或内存泄漏。
+6.业务 hooks 文件统一放在 feature/业务组件/hooks/ 目录下，命名与功能保持一致。

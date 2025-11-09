@@ -1,0 +1,58 @@
+---
+globs: *.tsx,*.ts
+alwaysApply: false
+---
+
+# 命名规范
+
+## 变量和方法
+```typescript
+// 变量
+const userStatus = 'active';
+const maxRetryCount = 3;
+
+// 方法
+function calculateTotalPrice(items: IItem[]) {
+  return items.reduce((sum, item) => sum + item.price, 0);
+}
+
+// 事件回调
+const handleHelloWord = (word: string) => {
+  console.log('hello:', word);
+};
+```
+
+## 类型和常量
+```typescript
+// 接口
+interface IUser {
+  id: number;
+  name: string;
+  status: string;
+}
+
+// 枚举
+enum EUserStatus {
+  Active = 'active',
+  Inactive = 'inactive'
+}
+
+// 常量
+const API_BASE_URL = 'https://api.example.com';
+const MAX_RETRY_COUNT = 3;
+```
+
+## 文件命名
+```bash
+components/
+│   ├── user-profile/
+│   │   ├── index.tsx
+│   └── data-table/
+│       ├── index.tsx
+```
+
+## 最佳实践
+1. 使用有意义的名称
+2. 保持命名一致性
+3. 遵循项目约定
+4. 避免使用拼音
